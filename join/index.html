@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Move in · Little Elsewhere</title>
+<meta name="apple-itunes-app" content="app-id=6842737299">
+<style>
+:root{--card:#2b2450;--ink:#f6ecdc;--soft:#c9bfdc;--accent:#f2b45e}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#211b3f,#3a2852);color:var(--ink);
+font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Rounded","Segoe UI",sans-serif;min-height:100vh}
+main{max-width:460px;margin:0 auto;padding:48px 22px 60px;text-align:center}
+h1{font-family:"New York",Georgia,serif;font-size:2em;margin:.2em 0 .2em;line-height:1.15}
+.card{background:var(--card);border-radius:24px;padding:22px;margin:22px 0}
+.code{font:700 2em/1.2 ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#fff;margin:.2em 0}
+.btn{display:block;padding:15px 18px;border-radius:999px;font-weight:700;text-decoration:none;margin:12px 0;border:0;width:100%;font-size:1em;cursor:pointer}
+.primary{background:var(--accent);color:#2b2450}.secondary{background:rgba(255,255,255,.1);color:var(--ink)}
+p{color:var(--soft)}ol{text-align:left;color:var(--soft);padding-left:1.2em}li{margin:.35em 0}strong{color:#fff}
+</style></head><body><main>
+<div style="font-size:52px">🏡</div>
+<h1 id="title">Come live in our Little Elsewhere</h1>
+<p id="lead">Someone saved you a spot in their little world for two.</p>
+<div class="card">
+  <a class="btn primary" id="open" href="#">Open in Little Elsewhere</a>
+  <a class="btn secondary" href="https://apps.apple.com/app/id6842737299">Get the app on the App Store</a>
+</div>
+<div class="card" id="codecard">
+  <p style="margin:0" id="codelabel">Your home code</p>
+  <div class="code" id="code">—</div>
+  <button class="btn secondary" id="copy">Copy code</button>
+  <ol id="steps">
+    <li>Get <strong>Little Elsewhere</strong> from the App Store.</li>
+    <li>Open it and tap <strong>“I have a code”</strong>.</li>
+    <li>Enter the code above, and you're moved in.</li>
+  </ol>
+</div>
+<p style="font-size:.85em"><a style="color:var(--accent)" href="../">Little Elsewhere</a> · a little world for two</p>
+</main>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var clean = function(s){ return (s||"").replace(/[^A-Za-z0-9]/g,""); };
+  var home = clean(q.get("c")).toUpperCase(), nb = clean(q.get("n")).toLowerCase();
+  var open = document.getElementById("open"), codeEl = document.getElementById("code"), shown = "";
+  if (nb) {
+    document.title = "Visit · Little Elsewhere";
+    document.getElementById("title").textContent = "Come visit our little room";
+    document.getElementById("lead").textContent = "You've been invited to be neighbors in Little Elsewhere.";
+    document.getElementById("codelabel").textContent = "Neighbor code";
+    document.getElementById("steps").innerHTML = "<li>Open <strong>Little Elsewhere</strong> (get it from the App Store if you haven't).</li><li>Go to <strong>Visit the neighborhood → Add a neighbor</strong>.</li><li>Enter the code above.</li>";
+    shown = nb.length == 10 ? (nb.slice(0,5) + "-" + nb.slice(5)).toUpperCase() : nb.toUpperCase();
+    open.href = "nook://neighbor/" + nb;
+  } else if (home) {
+    shown = home.length == 8 ? home.slice(0,4) + "-" + home.slice(4) : home;
+    open.href = "nook://join/" + home;
+  } else {
+    document.getElementById("codecard").style.display = "none";
+    open.href = "nook://home";
+  }
+  codeEl.textContent = shown || "—";
+  document.getElementById("copy").onclick = function(){
+    var b = this, done = function(){ b.textContent = "Copied ✓"; };
+    if (navigator.clipboard) navigator.clipboard.writeText(shown).then(done, function(){});
+  };
+})();
+</script>
+</body></html>
